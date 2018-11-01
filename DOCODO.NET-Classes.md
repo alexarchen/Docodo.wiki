@@ -26,9 +26,9 @@ Create index async and return Task. You can use Index.Cansel() method or Index.c
 
 **SearchResult Search(string req, SearchOptions opt=null)**\
 Perform full text search using search request **req**. Language of search request is similar to Google or Yandex.\
-- simply space separated words are treated as been morphology searched with AND logic\
-- to search excact form of the word use "" (for example `"man"` doens't search "men")\
-- to search with OR logic use | operator, don't forget to enclose group of OR-combined words in (): `man (black|blue) hat`\
+- simply space separated words are treated as been morphology searched with AND logic
+- to search excact form of the word use "" (for example `"man"` doens't search "men")
+- to search with OR logic use | operator, don't forget to enclose group of OR-combined words in (): `man (black|blue) hat`
 You can also use Filter and Fields search.
 ### Search Filter
 Each document in index has original **name** taken from datasource. It depends of source. For file- and url-based sources the name is filename, for database sources name is key value. You can add --filter:<filter1>,<filter2>... text into request to apply OR combined filters to the document name. <filter1>,.., is simple regular expression.
