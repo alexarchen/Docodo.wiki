@@ -44,5 +44,7 @@ send search request
 and receive pure JSON
 
 ## As .NET library
-install DOCODO.NET Nuget package and read 
+Install DOCODO.NET Nuget package.
+Read [DOCODO.NET Classes](https://github.com/alexarchen/Docodo/wiki/DOCODO.NET-Classes)
+
 
