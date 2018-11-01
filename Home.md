@@ -24,7 +24,7 @@ You can create index and search from console
 docodo [-i:<path>] [-source:<source1>] [-source:<source2>] ...
 ```
 where:
- - <path> - path to the index files, 
+ - < path > - path to the index files, 
  - <source..> - documents source description in a form <type>,<source_path>
  where:
  -- <type> is one of doc|web|mysql,
