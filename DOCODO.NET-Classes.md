@@ -1,5 +1,5 @@
 # class Index
-Main class of DOCODO.NET library, performs both indexing and searching. You must create instance of this class to start working width DOCODO.NET library
+Main class of DOCODO.NET library, performs both indexing and searching. You must create instance of this class to start working with DOCODO.NET library
 
 ## Constructor
 **Index (string path=".", bool InMemory=false, Vocab []vocs=null)**\
@@ -31,11 +31,12 @@ Perform full text search using search request **req**. Language of search reques
 - to search with OR logic use | operator, don't forget to enclose group of OR-combined words in (): `man (black|blue) hat`
 You can also use Filter and Fields search.
 ### Search Filter
-Each document in index has original **name** taken from datasource. It depends of source. For file- and url-based sources the name is filename, for database sources name is key value. You can add --filter:<filter1>,<filter2>... text into request to apply OR combined filters to the document name. <filter1>,.., is simple regular expression.
+Each document in index has original **Name** taken from datasource. It depends of source and starts with "{source}:{name}", where {source} is the unique name of the datasource. For file- and url-based sources the {name} is filename, for database sources {name} is row key value. You can add -filter:<filter1>,<filter2>... text into request to apply OR combined regular expression filters to the document name. <filter1>,.., is  regular expression processed by .NET System.Text.RegularExpressions library.
 
 ### Fields search
-Each document in index has a set of field-value pair taken from datasource. For database datasource it is set of fields from SQL request. Document **name **is also one of the fields. You can perform full-text search by fields using {field=value} expression in search request. For example: `man hat {author=charles dickens}` 
+Each document in index has a set of field-value pairs taken from datasource. For database datasource it is a set of the fields from SQL request. Document {name} is also one of the fields. There is also {source} field. You can perform full-text search by fields using {field=expr} expression in any place of search request. For example: `man hat {author=charles (dickens|burton)}`\
+You can also send only fields request to search whole documents, for example 
+`{name=45} {author=charles (dickens|burton)}`
 
-### Search result
-Search method returns SearchResult class instance that contains set of found documents in foundDocs and list of found pages in foundPages. Each focund document contains corresponging found pages in **pages** property.
+### Search resultearch method returns SearchResult class instance that contains set of found documents in foundDocs and list of found pages in foundPages. Each focund document contains corresponging found pages in **pages** property.
 
