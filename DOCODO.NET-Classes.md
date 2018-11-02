@@ -5,7 +5,8 @@ Main class of DOCODO.NET library, performs both indexing and searching. You must
 **Index (string path=".", bool InMemory=false, Vocab []vocs=null)**\
   **path** - working folder, if set it will load autmatically, else set WorkPath before call to Load or Create method\
   **InMemory** - if true load index into memory, else on use index from disk\       
-  **vocs** - vocabs to use with index
+  **vocs** - vocabs to use with index, see 
+[Vocabularies](https://github.com/alexarchen/Docodo/wiki/Vocabularies)
 
 ## Public Methods
  
