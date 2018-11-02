@@ -25,7 +25,7 @@ Load stop words list file lines. Stop words are not taken into account in index.
 Create index async and return Task. You can use Index.Cansel() method or Index.cancellatonToken to cancel this task before it finishes.
 
 **SearchResult Search(string req, SearchOptions opt=null)**\
-Perform full text search using search request **req**. Language of search request is similar to Google or Yandex.\
+Perform full text search using search request **req**. Language of search request is similar to Google or Yandex.
 - simply space separated words are treated as been morphology searched with AND logic
 - to search excact form of the word use "" (for example `"man"` doens't search "men")
 - to search with OR logic use | operator, don't forget to enclose group of OR-combined words in (): `man (black|blue) hat`
@@ -35,8 +35,9 @@ Each document in index has original **Name** taken from datasource. It depends o
 
 ### Fields search
 Each document in index has a set of field-value pairs taken from datasource. For database datasource it is a set of the fields from SQL request. Document {name} is also one of the fields. There is also {source} field. You can perform full-text search by fields using {field=expr} expression in any place of search request. For example: `man hat {author=charles (dickens|burton)}`\
-You can also send only fields request to search whole documents, for example 
-`{name=45} {author=charles (dickens|burton)}`
+You can also send only fields request in order to receive filtered documents, for example 
+`{name=45} {author=charles (dickens|burton)}`. This operation is much faster then searching in SQL databases.
 
-### Search resultearch method returns SearchResult class instance that contains set of found documents in foundDocs and list of found pages in foundPages. Each focund document contains corresponging found pages in **pages** property.
+### Search result
+Search method returns SearchResult class instance that contains set of found documents in foundDocs and list of found pages in foundPages. Each focund document contains corresponging found pages in **pages** property.
 
