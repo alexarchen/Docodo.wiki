@@ -44,7 +44,7 @@ You can also send only fields request in order to receive filtered documents, fo
 Search method returns SearchResult class instance that contains set of found documents (ResultDocument) in **foundDocs** and list of found pages (ResultDocPage) in **foundPages**. Each found document contains corresponging found pages in **pages** property.
 - **Succsess** indicates if request has been successfuly processed (even if no f=document has been found)
 - **Error** contains error string if any or empty string
-- **WordInfo **contains information about each word from request
+- **WordInfo** contains information about each word from request
 #### ResultDocument
 - **pages** - set of found pages (ResultDocPage) in this document
 - **headers**- dictionary of document headers (such as name)
