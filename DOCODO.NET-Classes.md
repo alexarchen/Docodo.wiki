@@ -47,14 +47,15 @@ Search method returns SearchResult class instance that contains set of found doc
 - **WordInfo **contains information about each word from request
 #### ResultDocument
 - **pages** - set of found pages (ResultDocPage) in this document
-- **headers **- dictionary of document headers (such as name)
+- **headers**- dictionary of document headers (such as name)
 - **rank** - search rank of document, the greater values the more document corresponds to request
 -  **summary**- string containing text fragments of most appropriate pages 
 #### ResultDocPage
-- **id **- id of page (often it is 1-based page number, 0 - for header page)
-- **rank **- search rank of page, the greater values the more page corresponds to reques
-- **pos **- list of found words position (in chars) starting from beginning of the page
+- **id**- id of page (often it is 1-based page number, 0 - for header page)
+- **rank**- search rank of page, the greater values the more page corresponds to reques
+- **pos**- list of found words position (in chars) starting from beginning of the page
 - **text** - page text
 Note, that found words in text fields and properties of search result related classes (ResultDocPage.summary, ResultDocPage.text, ResultDocument.headers) are enclosed in special symbols SearchResult.BEGIN_MATCHED_SYMBOL (ˋ) and SearchResult.END_MATCHED_SYMBOL (ˊ). You can simply highlight found words using Regex, for example for html output:
-    Regex.Replace(s, @"ˋ(\w+)ˊ", "<b>${1}</b>")
+
+`Regex.Replace(s, @"ˋ(\w+)ˊ", "<b>${1}</b>")`
 
