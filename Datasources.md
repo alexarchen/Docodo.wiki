@@ -7,13 +7,13 @@ Datasource's **Next** method returns IIndexDocument that inherits IEnumerable<In
  
 ## Base datasources
 
-There are several base datsources and IndexDocuments implemented. 
+There are several base datasources and IndexDocuments implemented. 
 - IndexPagedTextFile - IndexDocument that contains all pages in memory
-- QueuedDataSource<T> - threadsafe datasource that has separate navigation task. Navigation starts when Reset method is called and fills internal ConcurrentQueue<T>. Callings to Next() method pops files from this queue. Base class for serveral datasources. QueuedDataSource<T> is abstract class. Deriving for this class one must override 
-`protected override void Navigate(ConcurrentQueue<T> queue, CancellationToken token)`
+- QueuedDataSource<<T>> - threadsafe datasource that has separate navigation task. Navigation starts when Reset method is called and fills internal ConcurrentQueue<<T>>. Callings to Next() method pops files from this queue. Base class for serveral datasources. QueuedDataSource<<T>> is abstract class. Deriving for this class one must override 
+`protected override void Navigate(ConcurrentQueue<<T>> queue, CancellationToken token)`
 in order to fill queue with items taking into account cancellation token and `IIndexDocument DocumentFromItem(T item)` that converts T class into IIndexDocument.
 - IndexTextCacheDataSource - direct datasource that stores all texts in Zip archive
-- DBDataSourceBase: QueuedDataSource<IIndexDocument> - base class for database datasources. It has several AddRecord methods that helps to manage data from database. DBDataSourceBase declarates enum IndexType { File, Blob, Text } that defines how documents are stored in database: in filenames relative to some basepath, in blobs or in large text fields. 
+- DBDataSourceBase - base class for database datasources, inherits QueuedDataSource<<IIndexDocument>>. It has several AddRecord methods that helps to manage data from database. DBDataSourceBase declarates enum IndexType { File, Blob, Text } that defines how documents are stored in database: in filenames relative to some basepath, in blobs or in large text fields. 
 
 ## Included datasources
 
@@ -29,8 +29,8 @@ Usage:\
 `new WebDataSource(name,url,indextypes)`\
 where name - unique name of datasource, url is the starting path (parsed urls cannot go outside this path), indextypes is Regex filter for urls (if empty each url fitted).
  
-### EntityDataSource<T>
-EntityDataSource<T> represents indexing of IEnumerable<T> or IQueryable<T> entity. It can be used this any database.
+### EntityDataSource<<T>>
+EntityDataSource<<T>> represents indexing of IEnumerable<<T>> or IQueryable<<T>> entity. It can be used this any database.
 Constructor:\
 `EntityDataSource(string name, IEnumerable<T> entities, Func<T,string> filenameFunc, Func<T,object> selectKey)`\
 where name - unique name of datasource, entities - enumerable entities, filenameFunc - delegate to extract filename from each entity, selectKey - delegate for selecting document's unique name from entity (object then converted to string).
